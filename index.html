@@ -1,0 +1,134 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>AR pytanie</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+  <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar-nft.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    #panel {
+      display: none;
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      width: min(90vw, 420px);
+      background: rgb(0, 0, 255);
+      color: white;
+      padding: 16px;
+      border-radius: 20px;
+      text-align: center;
+      z-index: 10;
+    }
+
+    #question {
+      font-size: 20px;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    #answerBtn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: white;
+      color: blue;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="panel">
+  <div id="question">Loading question...</div>
+
+  <a id="answerBtn" href="#" target="_blank">
+    answer
+  </a>
+</div>
+
+<a-scene
+  embedded
+  arjs="trackingMethod: best; sourceType: webcam; debugUIEnabled: false;">
+
+  <a-nft
+    id="marker"
+    type="nft"
+    url="https://raw.githubusercontent.com/bebola/ar-pytania/main/Captura%20de%20pantalla%202026-05-19%20a%20las%207.27.11"
+    smooth="true"
+    smoothCount="10"
+    smoothTolerance=".01"
+    smoothThreshold="5">
+
+    <a-text
+      id="arQuestion"
+      value=""
+      position="0 0 0"
+      rotation="-90 0 0"
+      width="5"
+      align="center"
+      color="#ffffff">
+    </a-text>
+
+  </a-nft>
+
+  <a-entity camera></a-entity>
+
+</a-scene>
+
+<script>
+  const questions = [
+    {
+      text: "Which color are you today? Why?",
+      padlet: "https://padlet.com/paczelek2000/which-color-are-u-today-why-9n4yxwsa11178o2v"
+    },
+    {
+      text: "How to be present somewhere without being present physically?",
+      padlet: "https://padlet.com/paczelek2000/how-to-be-present-somewhere-without-being-present-physically-lfgkfftgcci527wd"
+    },
+    {
+      text: "Would you change your name? Why?",
+      padlet: "https://padlet.com/paczelek2000/would-you-change-your-name-why-gjgmsgxz9yd9ceb4"
+    },
+    {
+      text: "Which part of a body are you today? Why?",
+      padlet: "https://padlet.com/paczelek2000/which-part-of-a-body-are-you-today-why-5zs77r8ueejn2hej"
+    }
+  ];
+
+  const chosen = questions[Math.floor(Math.random() * questions.length)];
+
+  document.getElementById("question").innerText = chosen.text;
+  document.getElementById("answerBtn").href = chosen.padlet;
+
+  window.addEventListener("load", () => {
+    const arText = document.querySelector("#arQuestion");
+    const marker = document.querySelector("#marker");
+    const panel = document.querySelector("#panel");
+
+    arText.setAttribute("value", chosen.text);
+    panel.style.display = "none";
+
+    marker.addEventListener("markerFound", () => {
+      panel.style.display = "block";
+    });
+
+    marker.addEventListener("markerLost", () => {
+      panel.style.display = "none";
+    });
+  });
+</script>
+
+</body>
+</html>
